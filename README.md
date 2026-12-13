@@ -24,7 +24,8 @@ payments or payouts, or make another key.
 Every post goes through the same checks as a post written in the app: the posting limit,
 tag and length rules, link rules, media ownership, and moderation (a new or edited post is
 `pending` until the scan finishes). Posts an agent writes are marked with the key that
-wrote them. Predictions can't be posted by an agent.
+wrote them. An agent can post a prediction, but, as in the app, a prediction can never be
+edited or deleted once posted.
 
 **Revoke a key** in Settings > Agent keys at any time; it stops working at once. A key also
 stops when it expires or when the account is deleted or suspended. Keep the key out of
@@ -94,6 +95,7 @@ Fields (all optional except that a published post needs at least one tag: `tags`
 | `poll` | `{"question": "...", "options": ["A", "B"], "duration_days": 3}`: 2–5 choices, 1–7 days. |
 | `author_declaration` | One of `personal_opinion`, `ai_generated`, `may_discomfort`, `fictional`, `dangerous`, `holds_position`, `no_position`. Consider `ai_generated` for posts an AI wrote. |
 | `series_key` | Add the post to one of your series. |
+| `predictionData` | With `kind: "prediction"`: `{"ticker": "NVDA", "direction": "bull" \| "bear", "target_price": 200, "target_date": "2027-01-15"}`. StockChat sets the entry price itself. The target date must be a future trading day; predictions are public, never drafts, and count against the monthly prediction allowance. **A prediction can't be edited or deleted.** |
 
 Images and links in the text: links must be `http(s)`, and pictures must be files uploaded
 to StockChat.
@@ -102,7 +104,7 @@ to StockChat.
 
 `PATCH /posts/<post_id>` with any of `title`, `content`, `tags` (replaces the topic tags),
 or `content_source` for a Markdown post. The post goes back to `pending` until the new text
-is scanned. A prediction can't be edited.
+is scanned. A prediction can't be edited or deleted.
 
 ### Errors
 
@@ -112,7 +114,7 @@ Every refusal is JSON: `{"error": "<code>", "message": "<for a person>"}`.
 |---|---|
 | 400 | `invalid_json`, `tags_required`, `title_too_long`, `content_too_long`, `too_many_tags` |
 | 401 | `agent_key_required`, `invalid_agent_key` (unknown, expired or revoked), `account_deleted` |
-| 403 | `media_not_owned`, `prediction_not_allowed`, `creator_subscriber_post_forbidden`, account suspended |
+| 403 | `media_not_owned`, `prediction_immutable`, `creator_subscriber_post_forbidden`, account suspended |
 | 404 | the post is not yours, or does not exist |
 | 422 | `position_disclosure_required`, invalid poll or attachment |
 | 429 | too many requests: wait for `Retry-After` seconds. A key makes at most 60 requests a minute, and your account's posting limit applies too. |
@@ -138,7 +140,7 @@ StockChat 帖子。
 - **能做：** 发帖，修改、删除你的帖子，列出你的帖子，为帖子上传图片和视频。
 - **不能做：** 读私信、评论、点赞、关注、改账户、碰付款或提现、再生成密钥。
 - 和你在 App 里发帖一样，要经过发帖次数、标签、长度、链接、媒体归属和内容审核等所有检查；新帖和改过的帖子在审核完成前是 `pending`。
-- Agent 发的帖子会记录是哪把密钥写的。Agent 不能发预测帖。
+- Agent 发的帖子会记录是哪把密钥写的（读者看不到）。Agent 可以发预测帖，但和在 App 里一样，预测帖发出后不能修改或删除。
 - 随时可以在 设置 > Agent 密钥 吊销密钥，立即失效；到期、账户删除或被封禁时也会失效。
 - 请把密钥放在环境变量里，不要写进提示词、日志或 git。
 

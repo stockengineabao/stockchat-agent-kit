@@ -33,7 +33,10 @@ never ask for the user's StockChat password.
   `--position holds|does_not_hold|not_applicable`. Never choose it for them.
 - Consider asking whether to mark the post AI-written (`"author_declaration": "ai_generated"`
   in a `--body` JSON file).
-- You cannot post predictions; tell the user to post those in the app.
+- A prediction (`"kind": "prediction"` with `"predictionData": {"ticker", "direction": "bull"|"bear",
+  "target_price", "target_date": "YYYY-MM-DD"}` in a `--body` JSON file) can **never be edited or
+  deleted** once posted. Always confirm the ticker, direction, target price and date with the
+  user first, even if they said to post without asking. The date must be a future trading day.
 
 ## Commands
 

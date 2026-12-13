@@ -158,7 +158,7 @@ components:
       properties:
         title: { type: string, maxLength: 100, description: 60 for an article }
         content: { type: string, maxLength: 20000, description: 3,000 except for an article }
-        kind: { type: string, enum: [regular, text, article], default: regular }
+        kind: { type: string, enum: [regular, text, article, prediction], default: regular, description: A prediction can never be edited or deleted }
         tags: { type: array, maxItems: 10, items: { type: string, maxLength: 20 } }
         ticker_tags: { type: array, items: { type: string } }
         media_asset_ids: { type: array, items: { type: integer }, description: From POST /media, in display order }
@@ -183,6 +183,14 @@ components:
           type: string
           enum: [personal_opinion, ai_generated, may_discomfort, fictional, dangerous, holds_position, no_position]
         series_key: { type: string }
+        predictionData:
+          type: object
+          description: With kind prediction. The server sets the entry price. Never editable or deletable.
+          properties:
+            ticker: { type: string }
+            direction: { type: string, enum: [bull, bear] }
+            target_price: { type: number }
+            target_date: { type: string, format: date, description: A future trading day }
     PostSummary:
       type: object
       properties:
